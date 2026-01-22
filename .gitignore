@@ -1,0 +1,2 @@
+# Ignore the Claude CLI / integration directory
+.claude/

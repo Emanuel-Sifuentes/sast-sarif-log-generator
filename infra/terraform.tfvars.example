@@ -1,0 +1,57 @@
+# =============================================================================
+# SAST SARIF Generator - Terraform Configuration
+# =============================================================================
+# Copy this file to terraform.tfvars and fill in your values.
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# AWS Configuration
+# -----------------------------------------------------------------------------
+
+# AWS region to deploy resources
+aws_region = "us-east-1"
+
+# EC2 instance type (t2.micro is free tier eligible)
+instance_type = "t2.micro"
+
+# CIDR block allowed to SSH into the instance
+# IMPORTANT: Replace with your IP address for security
+# Find your IP: curl ipinfo.io/ip
+allowed_ssh_cidr = "YOUR_IP_ADDRESS/32"
+
+# -----------------------------------------------------------------------------
+# SSH Key Configuration (Required)
+# -----------------------------------------------------------------------------
+
+# Name of an existing AWS EC2 key pair
+# Create one in AWS Console: EC2 > Key Pairs > Create Key Pair
+key_name = "your-key-pair-name"
+
+# Path to the private key file on your local machine
+# This is used by Terraform to SSH into the instance and copy files
+# private_key_path = "~/.ssh/your-key-pair-name.pem"
+
+# -----------------------------------------------------------------------------
+# Cortex Cloud Configuration (Optional)
+# -----------------------------------------------------------------------------
+# If provided, these values will be configured as environment variables
+# on the EC2 instance automatically.
+#
+# Leave empty ("") to configure manually after deployment.
+# -----------------------------------------------------------------------------
+
+# API URL from the 3rd Party AppSec Collector wizard
+cortex_api_url = ""
+
+# API Key ID (token_id) from the wizard
+cortex_api_key_id = ""
+
+# API Key Secret (api_token) from the wizard
+cortex_api_key = ""
+
+# Repository Asset ID from Cortex Cloud
+# Find in: Inventory > Repositories > Select repo > Properties > Asset ID
+cortex_repository_id = ""
+
+# Branch name (optional, defaults to repository default branch)
+cortex_branch = ""

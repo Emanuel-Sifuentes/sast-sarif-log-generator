@@ -1,0 +1,142 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "DummySASTScanner",
+          "version": "1.0.0",
+          "informationUri": "https://github.com/example/dummy-sast-scanner",
+          "rules": [
+            {
+              "id": "SAST001",
+              "name": "sql-injection",
+              "shortDescription": {
+                "text": "SQL Injection Vulnerability"
+              },
+              "fullDescription": {
+                "text": "User input is concatenated directly into SQL query without parameterization."
+              },
+              "helpUri": "https://owasp.org/www-community/attacks/SQL_Injection",
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "SAST002",
+              "name": "hardcoded-credential",
+              "shortDescription": {
+                "text": "Hardcoded Credential Detected"
+              },
+              "fullDescription": {
+                "text": "Sensitive credentials are hardcoded in the source code."
+              },
+              "helpUri": "https://owasp.org/www-community/vulnerabilities/Use_of_hard-coded_password",
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "SAST003",
+              "name": "weak-cryptography",
+              "shortDescription": {
+                "text": "Weak Cryptographic Algorithm"
+              },
+              "fullDescription": {
+                "text": "Use of deprecated or weak cryptographic algorithm detected."
+              },
+              "helpUri": "https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/09-Testing_for_Weak_Cryptography/",
+              "defaultConfiguration": {
+                "level": "warning"
+              }
+            }
+          ]
+        }
+      },
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "commandLine": "generate_sarif.py https://github.com/example/sample-repo"
+        }
+      ],
+      "results": [
+        {
+          "ruleId": "SAST001",
+          "level": "error",
+          "message": {
+            "text": "SQL query constructed using string concatenation with user input. Use parameterized queries instead."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/database/queries.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 42,
+                  "startColumn": 1,
+                  "endLine": 42,
+                  "endColumn": 80
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "SAST002",
+          "level": "error",
+          "message": {
+            "text": "Hardcoded API key detected in source code. Store secrets in environment variables or a secrets manager."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/config/settings.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 15,
+                  "startColumn": 1,
+                  "endLine": 15,
+                  "endColumn": 60
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "SAST003",
+          "level": "warning",
+          "message": {
+            "text": "MD5 hash used for security-sensitive operation. Use SHA-256 or stronger algorithms."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/auth/password.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 28,
+                  "startColumn": 5,
+                  "endLine": 28,
+                  "endColumn": 45
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "versionControlProvenance": [
+        {
+          "repositoryUri": "https://github.com/example/sample-repo",
+          "branch": "main"
+        }
+      ]
+    }
+  ]
+}
